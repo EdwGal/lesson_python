@@ -45,7 +45,8 @@ def menu():
     print("6. PRECIO CON MARGEN")
     print("7. PESO DE VIGAS Y CANALES")
     print("8. AUMENTO DE PRECIO PORCENTUAL")
-    print("9. SALIR")
+    print("9. CALCULAR PRECIO CON % DE GANANCIA")
+    print("10. SALIR")
     return
 
 def limpiar_pantalla():
@@ -119,7 +120,7 @@ while  i == True:
         ValMargen = ValMargen/100
         ValMargen = 1- ValMargen
         print("\n****************** RESULTADO DE LAS OPERACIONES ************\n")
-        print('Precio x Kilo Proveedor', PrecProvedor/PesoMaterial)
+        print('Precio x Kilo Proveedor :', PrecProvedor/PesoMaterial)
         print('Precio con Margen ', ((PrecProvedor/PesoMaterial)/ValMargen))
         PrecioFinal = (PrecProvedor/PesoMaterial)/(ValMargen)
         print('El precio con un marge de', ValMargen , 'es : ', round((PrecioFinal), 4),'kgs','\n')
@@ -145,6 +146,21 @@ while  i == True:
         i = True
         opc = 0
     elif opc == 9:
+        print("\n***** INGRESE PARAMETROS *******\n")
+        costo_art = float(input('Ingrese el Costro del producto: '))
+        por_gan = float(input('Ingrese el Porcentage a Ganar: '))
+        por_gan = por_gan / 100
+        margen = 1 - por_gan
+        preciof = costo_art / margen
+        print("\n***** RESULTADO DE LAS OPERACIONES ********\n")
+        print('El costo del articulo a vender :', round(costo_art, 2), 'SOLES', '\n')
+        print('El porcentaje a ganar es de :', round((por_gan *100), 2), '%', '\n')
+        print('El precio de venta del articulo es de :', round(preciof, 2), 'SOLES', '\n')
+        os.system('pause')
+        limpiar_pantalla()
+        i = True
+        opc = 0
+    elif opc == 10:
         op = str(input("DESEA SALIR DEL APP s/n :"))
         if op == "s":
             i=False
