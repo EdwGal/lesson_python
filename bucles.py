@@ -5,6 +5,8 @@ op = "s"
 i = True
 CONSTANTEEJE = 0.0062
 CONSTANTEPL = 7.85
+CONSTANTEBP = 0.7854
+DENSIDAD = 7.85
 PI = 3.1416
 IGV = 0.18
 opc = 0
@@ -15,6 +17,12 @@ def pesobarra(d1, long1):
 def pesoplancha(esp1, ancho, largo):
     peso_plancha=esp1*ancho*largo*CONSTANTEPL
     return peso_plancha
+
+def pesobarraperforada(d_ext, d_int, long1):
+    area  = (PI/4)*(d_ext*d_ext - d_int*d_int)
+    volumen = area * long1
+    peso = (volumen * DENSIDAD)/1000
+    return peso
 
 def igv(ptot):
     STot = ptot / 1.18
@@ -30,7 +38,7 @@ def bperforada():
     print("AREA ES: ", round(area,4),"cm2", "\n")
     volumen = area * longitud
     print("VOLUMEN ES: ", round(volumen,4),"cm3", "\n")
-    peso = (volumen * CONSTANTEPL)/1000
+    peso = (volumen * DENSIDAD)/1000
     print("PESO DE LA BARRA PERFORADA ES: ", round(peso,4),"kgs", "\n")
     return
  
@@ -79,12 +87,14 @@ while  i == True:
         largo = float(input('Ingrese el Largo:'))
         print("\n***** RESULTADO DE LA OPERACION *******\n")
         print('PESO DE LA PLANCHA ES: ', round(pesoplancha(espesor,ancho,largo), 4),'kgs','\n')
+        print('PRECIO DE LA PLANCHA ES ', round(pesoplancha(espesor,ancho,largo)*1.6, 4),'DOLARES','\n')
         os.system('pause')
         limpiar_pantalla()
         i = True
         opc = 0
     elif opc == 3:
         print("\n***** INGRESE PARAMETROS *******\n")
+        
         bperforada()
         os.system('pause')
         limpiar_pantalla()
